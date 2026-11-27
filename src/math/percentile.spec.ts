@@ -14,11 +14,15 @@ describe('percentile', () => {
     expect(percentile([1, 2, 3, 4, 5], 50)).toBe(3);
   });
 
-  it('returns the correct value at the 25th, 50th, and 75th percentiles', () => {
+  it('returns the correct value at exact percentile ranks', () => {
     const list = Array.from({ length: 100 }, (_, i) => i + 1);
     expect(percentile(list, 25)).toBe(25);
     expect(percentile(list, 50)).toBe(50);
+    expect(percentile(list, 55)).toBe(55);
     expect(percentile(list, 75)).toBe(75);
+
+    const longerList = Array.from({ length: 250 }, (_, i) => i + 1);
+    expect(percentile(longerList, 64.4)).toBe(161);
   });
 
   it('sorts unsorted input before computing the percentile', () => {

@@ -5,6 +5,10 @@ describe('percentile', () => {
   it('returns the value at the given percentile', () => {
     expect(percentile([1n, 2n, 3n, 4n, 5n], 50)).toBe(3n);
     expect(percentile([1n, 2n, 3n, 4n, 5n], 90)).toBe(5n);
+
+    const list = Array.from({ length: 250 }, (_, i) => BigInt(i + 1));
+    expect(percentile(list.slice(0, 100), 55)).toBe(55n);
+    expect(percentile(list, 64.4)).toBe(161n);
   });
 
   it('returns the smallest value for the 0th percentile', () => {

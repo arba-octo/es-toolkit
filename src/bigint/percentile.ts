@@ -40,7 +40,9 @@ export function percentile(arr: readonly bigint[], percentile: number): bigint {
     return sorted[0];
   }
 
-  const index = Math.ceil(sorted.length * (percentile / 100)) - 1;
+  const lowerRank = Math.floor((sorted.length * percentile) / 100);
+  // Compare percentages so rounding does not move an exact rank to the next value.
+  const index = percentile > (lowerRank * 100) / sorted.length ? lowerRank : lowerRank - 1;
 
   return sorted[index];
 }
